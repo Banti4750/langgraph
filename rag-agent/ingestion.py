@@ -80,10 +80,15 @@ embeddings = HuggingFaceEmbeddings(
 
 print("Storing embeddings in ChromaDB...")
 
-vectorstore = Chroma.from_documents(
-    documents=doc_splits,
-    embedding=embeddings,
-    collection_name="rag-chroma",
-    persist_directory="./.chroma"
-)
+# vectorstore = Chroma.from_documents(
+#     documents=doc_splits,
+#     embedding=embeddings,
+#     collection_name="rag-chroma",
+#     persist_directory="./.chroma"
+# )
 
+retriever = Chroma(
+    collection_name="rag-chroma",
+    persist_directory="./.chroma",
+    embedding_function=embeddings,
+).as_retriever()
